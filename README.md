@@ -152,6 +152,12 @@ Thus acute uses Neurological where chronic/status uses Oncologic. Family-macro
 results are computed within each label space and the two memberships are never
 pooled.
 
+For MC-MED chronic/status evaluation, each of the 2,132 eligible encounters has
+one retained index label and is expanded over all 39 targets. The index label is
+coded positive and the remaining 38 non-index labels are benchmark negatives.
+A non-index zero means that the condition was not the retained index annotation;
+it should not be interpreted as clinically verified absence of that condition.
+
 Ten cited source studies anchor the family-matched candidate model classes and
 domain variables. Numeric and categorical preprocessing, model selection, and
 threshold selection are performed within the reference dataset. MIMIC-III EHR
