@@ -1,0 +1,202 @@
+protocol: PPG-WS
+development_dataset: MIMIC-III
+reference_datasets: [MIMIC-III, MC-MED]
+evaluation_scope: dataset_specific_task_matched_reference
+cross_system_ehr_transfer: false
+selection_metric: AUPRC
+threshold_metric: F1
+cited_reference_count: 10
+implementation_scope: literature_anchored_family_analogue
+
+reporting_taxonomy:
+  acute:
+    regimes: [warning, prognosis]
+    families:
+      - Cardiovascular
+      - Respiratory
+      - Infection/inflammation
+      - Renal
+      - Metabolic/electrolyte
+      - Neurological
+      - Digestive/hepatobiliary
+      - Hematologic
+  chronic_status:
+    regimes: [chronic_status]
+    families:
+      - Cardiovascular
+      - Respiratory
+      - Infection/inflammation
+      - Renal
+      - Metabolic/electrolyte
+      - Oncologic
+      - Digestive/hepatobiliary
+      - Hematologic
+
+shared:
+  required_columns: [sample_id, subject_id, split, y, family, condition, regime, evidence_cutoff, feature_window_end, index_time]
+  forbidden_predictors:
+    - sample_id
+    - subject_id
+    - split
+    - y
+    - family
+    - label
+    - condition
+    - regime
+    - evidence_cutoff
+    - disease_id
+    - diagnosis_code
+    - diagnosis_codes
+    - chief_complaint
+    - free_text
+    - feature_window_end
+    - index_time
+  common_numeric:
+    - age
+    - heart_rate
+    - respiratory_rate
+    - spo2
+    - systolic_bp
+    - diastolic_bp
+    - mean_arterial_pressure
+    - temperature
+    - glucose
+    - creatinine
+    - bun
+    - sodium
+    - potassium
+    - bicarbonate
+    - hemoglobin
+    - platelet_count
+    - wbc
+  common_categorical: [sex, ethnicity, admission_type]
+  column_aliases:
+    gender: sex
+    race_ethnicity: ethnicity
+    hr: heart_rate
+    resp_rate: respiratory_rate
+    o2_sat: spo2
+    sbp: systolic_bp
+    dbp: diastolic_bp
+    map: mean_arterial_pressure
+    temp_c: temperature
+    platelets: platelet_count
+    white_blood_cell_count: wbc
+
+families:
+  cardiovascular:
+    display_name: Cardiovascular
+    aliases: [Cardiovascular, cardiovascular]
+    reference_name: AF-EHR ML
+    citation_keys: [tiwari2020af]
+    dois: [10.1001/jamanetworkopen.2019.19396]
+    source_model_families: [single_layer_neural_network, logistic_regression]
+    reference_endpoint: atrial-fibrillation risk
+    candidate_models: [mlp_1x64, lr_c0.1, lr_c1]
+    additional_numeric: [troponin, bnp, pulse_pressure]
+    additional_categorical: [rhythm_category]
+
+  digestive_hepatobiliary:
+    display_name: Digestive/hepatobiliary
+    aliases: [Digestive/hepatobiliary, GI/hepatobiliary, digestive_hepatobiliary]
+    reference_name: upper-GI-bleeding EHR ML
+    citation_keys: [shung2020ugib]
+    dois: [10.1053/j.gastro.2019.09.009]
+    source_model_families: [xgboost, random_forest, logistic_regression, support_vector_machine, multilayer_perceptron]
+    reference_endpoint: upper-gastrointestinal-bleeding risk
+    candidate_models: [rf_300, hgb_200, lr_c1]
+    additional_numeric: [lipase, bilirubin, alt, ast, albumin]
+    additional_categorical: []
+
+  hematologic:
+    display_name: Hematologic
+    aliases: [Hematologic, hematologic]
+    reference_name: coagulopathy EHR ML
+    citation_keys: [zhou2024sic]
+    dois: [10.1186/s40001-023-01593-7]
+    source_model_families: [xgboost, logistic_regression, support_vector_machine, naive_bayes]
+    reference_endpoint: sepsis-associated coagulopathy
+    candidate_models: [hgb_200, svm_rbf, lr_c1]
+    additional_numeric: [inr, prothrombin_time, aptt, fibrinogen, d_dimer]
+    additional_categorical: []
+
+  infection_inflammation:
+    display_name: Infection/inflammation
+    aliases: [Infection/inflammation, Infection/sepsis, infection_inflammation]
+    reference_name: TREWS sepsis EHR
+    citation_keys: [adams2022trews]
+    dois: [10.1038/s41591-022-01894-0]
+    source_model_families: [trews_early_warning_system]
+    reference_endpoint: sepsis warning
+    candidate_models: [hgb_200, rf_300, lr_c1]
+    additional_numeric: [lactate, neutrophils, bands, shock_index]
+    additional_categorical: [infection_source]
+
+  metabolic_electrolyte:
+    display_name: Metabolic/electrolyte
+    aliases: [Metabolic/electrolyte, metabolic_electrolyte]
+    reference_name: hypoglycemia EHR ML
+    citation_keys: [mantena2022hypoglycemia]
+    dois: [10.1007/s10877-021-00760-7]
+    source_model_families: [xgboost, gradient_boosting, logistic_regression]
+    reference_endpoint: hypoglycemia risk
+    candidate_models: [rf_300, hgb_200, lr_c1]
+    additional_numeric: [chloride, magnesium, calcium, anion_gap, ph]
+    additional_categorical: []
+
+  oncologic:
+    display_name: Oncologic
+    aliases: [Oncologic, oncologic]
+    reference_name: brain-metastasis EHR ML
+    citation_keys: [li2023brainMetastasis]
+    dois: [10.1200/CCI.22.00141]
+    source_model_families: [retain_recurrent_neural_network]
+    reference_endpoint: brain-metastasis risk
+    candidate_models: [mlp_1x64, lr_c0.1, lr_c1]
+    additional_numeric: [prior_cancer_count, treatment_line_count]
+    additional_categorical: [primary_cancer_group]
+
+  renal:
+    display_name: Renal
+    aliases: [Renal, renal]
+    reference_name: AKI continuous EHR
+    citation_keys: [tomasev2019aki]
+    dois: [10.1038/s41586-019-1390-1]
+    source_model_families: [deep_recurrent_neural_network]
+    reference_endpoint: acute-kidney-injury risk
+    candidate_models: [mlp_1x64, hgb_200, lr_c1]
+    additional_numeric: [baseline_creatinine, urine_output_6h, urine_output_24h, egfr]
+    additional_categorical: []
+
+  respiratory:
+    display_name: Respiratory
+    aliases: [Respiratory, respiratory]
+    reference_name: respiratory-failure EHR ML
+    citation_keys: [bendavid2022resp]
+    dois: [10.1038/s41598-022-14758-x]
+    source_model_families: [xgboost]
+    reference_endpoint: respiratory-failure risk
+    candidate_models: [hgb_200, rf_300, lr_c1]
+    additional_numeric: [fio2, oxygen_flow, pao2, paco2, p_f_ratio]
+    additional_categorical: [oxygen_device]
+
+  neurological:
+    display_name: Neurological
+    aliases: [Neurological, neurological]
+    reference_name: dynamic stroke outcome EHR comparator
+    citation_keys: [klug2024strokeDynamic, fast2023strokeOutcome]
+    dois: [10.1038/s43856-024-00666-w, 10.3389/fneur.2023.1114360]
+    source_model_families: [transformer, lstm, xgboost, support_vector_machine, gradient_boosting]
+    reference_endpoint: stroke risk and outcome
+    candidate_models: [hgb_200, svm_rbf, mlp_1x64, lr_c1]
+    additional_numeric: [gcs_total, prior_stroke_count]
+    additional_categorical: [stroke_history]
+
+window_alignment:
+  warning: features must end no later than the matched PPG warning index time
+  prognosis: features must end no later than the matched PPG prognosis index time
+  chronic_status: features must end no later than the matched encounter index time
+
+missingness:
+  numeric: dataset-training median with missing indicators
+  categorical: dataset-training most-frequent category with unknown-category handling

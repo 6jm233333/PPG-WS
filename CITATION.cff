@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the archived software release associated with this project."
+title: "PPG-WS: One Signal for All"
+type: software
+authors:
+  - name: "PPG-WS Contributors"
+version: "2026.7.14"
+date-released: 2026-07-14
+license: MIT
+keywords:
+  - photoplethysmography
+  - clinical machine learning
+  - external validation
+  - reproducibility

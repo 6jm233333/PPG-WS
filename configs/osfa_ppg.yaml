@@ -1,0 +1,122 @@
+protocol: PPG-WS
+development_dataset: MIMIC-III
+external_dataset: MC-MED
+external_role: frozen_external_test_only
+
+label_spaces:
+  acute_labels: 24
+  chronic_status_labels: 39
+  require_disjoint_acute_and_chronic: true
+
+frozen_before_external_test:
+  - label_manifest
+  - feature_names
+  - feature_order
+  - imputation_values
+  - standardization_mean
+  - standardization_scale
+  - model_architecture
+  - model_weights
+  - checkpoint_epoch
+  - score_orientation
+  - operating_threshold
+
+external_prohibitions:
+  fit_preprocessor: false
+  fit_model: false
+  select_checkpoint: false
+  select_features: false
+  select_labels: false
+  select_score_orientation: false
+  select_threshold: false
+  recalibrate: false
+  refit: false
+
+representation:
+  name: Full17
+  tensor_shape: [500, 17]
+  relative_reference_beats: 10
+  relative_formula: (z-z_ref)/(abs(z_ref)+epsilon)
+  relative_epsilon: 1.0e-12
+  rolling_variability_beats: 10
+  channels:
+    - T_sp_Rel
+    - T_sp
+    - SI
+    - CV_T_pi
+    - A_off
+    - A_sp_Rel
+    - SI_Rel
+    - Tsys_Tdia
+    - Tu_Tpi
+    - Tb_Tpi
+    - CV_Pulse_Amplitude
+    - T_v
+    - Tu_Ta_Tpi
+    - DSI_Rel
+    - T_c_Rel
+    - A_off_Rel
+    - A_on_Rel
+  excluded_predictive_channels:
+    - SQI
+    - waveform_retention
+    - coverage
+    - duration
+    - valid_beat_count
+    - demographics
+    - disease_identifier
+    - diagnosis_codes
+    - chief_complaint
+    - free_text
+
+model:
+  family: ResNet1D
+  input_layout: batch_time_channel
+  stem_kernel_size: 7
+  stem_stride: 2
+  maxpool_kernel_size: 3
+  maxpool_stride: 2
+  residual_blocks: [2, 2, 2, 2]
+  stage_channels: [64, 128, 256, 512]
+  residual_kernel_size: 3
+  pooling: adaptive_global_average
+  dropout: 0.1
+  output: binary_logit
+
+optimization:
+  optimizer: AdamW
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 32
+  acute_maximum_epochs: 200
+  acute_early_stopping_patience: 20
+  acute_checkpoint_metric: validation_AUPRC
+  loss: positive_class_weighted_binary_cross_entropy
+  balanced_sampling_scope: training_only
+
+chronic_status_selection:
+  seeds: [42, 2026]
+  base_channels: [64]
+  learning_rates: [0.001, 0.0003]
+  dropouts: [0.1, 0.3]
+  maximum_epochs: 18
+  early_stopping_patience: 4
+  batch_size: 64
+  minimum_validation_specificity: 0.20
+  selection_order: [validation_F1, validation_AUPRC, validation_Specificity]
+
+threshold:
+  source: MIMIC_validation
+  start: 0.05
+  stop: 0.95
+  step: 0.01
+  primary_objective: F1
+  tie_breaker: sensitivity_plus_specificity
+
+reporting:
+  primary_metrics: [F1, AUPRC]
+  robustness_metrics: [AUROC, Brier, ECE, Sensitivity, Specificity]
+  aggregate: unweighted_label_macro
+  dispersion: sample_sd_across_labels
+  delta: PPG_minus_EHR
+  delta_datasets: [MIMIC-III, MC-MED]

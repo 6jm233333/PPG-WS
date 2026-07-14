@@ -1,0 +1,51 @@
+{
+  "method": "PPG-WS",
+  "delta_definition": "PPG_minus_EHR",
+  "submitted_pdf": {
+    "sha256": "51d6e4e9465a9b3b56195f1938085399353a732619aeafcaed54c90e30d836bf",
+    "task_summary_location": "Table A1, page 11",
+    "acute_locations": ["Table C1, pages 12-13", "Table C2, pages 13-14"],
+    "chronic_status_location": "Table D1, pages 14-16"
+  },
+  "restored_tables": {
+    "tables/core_task_summary.csv": {
+      "mcmed_rows": 3,
+      "source": "submitted PDF Table A1 and pre-patch core_task_summary.csv",
+      "pre_patch_sha256": "26953dcfcd57a4f3293487458a8cfa50257ea14ef5f6c2e7782cf666e15d24a8",
+      "restored_fields": ["EHR_F1", "EHR_F1_SD", "Delta_F1", "EHR_AUPRC", "EHR_AUPRC_SD", "Delta_AUPRC"]
+    },
+    "tables/mcmed_external_warning.csv": {
+      "rows": 24,
+      "experiment_metric_artifact": "MC_MED_exp2_warning_prognosis_ppg_ehr_per_label.csv",
+      "experiment_metric_artifact_sha256": "2f9d2a743c4d580bbe840b1993a6c634ffe55217bdf84c8442273c212c26b310",
+      "pre_patch_sha256": "58ebf4cfecb5b663ce6db7abd42bdca6b576972ffcc67239ef866a73dc945389",
+      "ehr_fit_dataset": "MC-MED",
+      "ehr_selection_dataset": "MC-MED",
+      "ehr_evaluation_dataset": "MC-MED",
+      "restored_fields": ["EHR_F1", "Delta_F1", "EHR_AUPRC", "Delta_AUPRC"]
+    },
+    "tables/mcmed_external_prognosis.csv": {
+      "rows": 24,
+      "experiment_metric_artifact": "MC_MED_exp2_warning_prognosis_ppg_ehr_per_label.csv",
+      "experiment_metric_artifact_sha256": "2f9d2a743c4d580bbe840b1993a6c634ffe55217bdf84c8442273c212c26b310",
+      "pre_patch_sha256": "2f9930a10cea3e4642b489c18a3180f020592fc4e069a2361fb55c80f3f2a235",
+      "ehr_fit_dataset": "MC-MED",
+      "ehr_selection_dataset": "MC-MED",
+      "ehr_evaluation_dataset": "MC-MED",
+      "restored_fields": ["EHR_F1", "Delta_F1", "EHR_AUPRC", "Delta_AUPRC"]
+    },
+    "tables/mcmed_external_chronic_status.csv": {
+      "rows": 39,
+      "experiment_metric_artifact": "MC_MED_exp3_chronic_status_ppg_ehr_per_label.csv",
+      "experiment_metric_artifact_sha256": "46914ae3c65c6b0e603eb9687af7b71af16bc381257ea91a2173694a59ef50c3",
+      "pre_patch_sha256": "c1604f3e1e0149a10e9eed0c74d08ce5bd0522096914776ec436ab2b91a362f5",
+      "ehr_fit_dataset": "MC-MED",
+      "ehr_selection_dataset": "MC-MED",
+      "ehr_evaluation_dataset": "MC-MED",
+      "restored_fields": ["EHR_F1", "Delta_F1", "EHR_AUPRC", "Delta_AUPRC"]
+    }
+  },
+  "rounding_rule": "EHR and PPG point estimates are displayed to three decimals; displayed Delta is the three-decimal PPG value minus the three-decimal EHR value, matching the submitted PDF.",
+  "sample_level_mcmed_ehr_predictions_in_release": false,
+  "mcmed_ehr_training_artifacts_in_release": false
+}

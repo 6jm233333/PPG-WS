@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ppg-ws"
+version = "2026.7.14"
+description = "PPG-WS reproducibility package for frozen cross-system PPG evaluation with dataset-specific EHR references"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+keywords = ["photoplethysmography", "clinical-machine-learning", "external-validation"]
+dependencies = [
+  "numpy==2.0.2",
+  "pandas==2.2.3",
+  "scikit-learn==1.6.1",
+  "PyYAML==6.0.2",
+  "torch==2.6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

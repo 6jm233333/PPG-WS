@@ -1,0 +1,262 @@
+{
+  "release": "PPG-WS",
+  "archive_doi": null,
+  "tree_sha256": "80f43a6a9e19595a1fd7fd029839798e52dfbc000422270c68574da8af110fb0",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "sha256": "14a823c8c1e439456b8ca44ce3f788efbf14acc00fc54f291fe37792a0bd6f16",
+      "bytes": 114
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "fe996632fc7de3c0b10ed14c2121a4d6c89947eca0736cbe38f1c7d4cb4738d3",
+      "bytes": 914
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "9bab9389f0b6c175dd6b567dd1a235ca86d213ae96c025891be987e5909a0493",
+      "bytes": 209
+    },
+    {
+      "path": "CITATION.cff",
+      "sha256": "37c3f0185a67d2657324c6a5b14a47b9ac19dae205b7717864df8b08ab071520",
+      "bytes": 363
+    },
+    {
+      "path": "configs/ehr_baselines.yaml",
+      "sha256": "83427f305064dde6e8a3722bded1212dab8c0c122da9d4b8f6f00d1c4893135c",
+      "bytes": 6918
+    },
+    {
+      "path": "configs/osfa_ppg.yaml",
+      "sha256": "29dd81c4c323b264725b878f7d0ca030a7b0ea395075e03ec52d0af24c552724",
+      "bytes": 2718
+    },
+    {
+      "path": "DATA_ACCESS.md",
+      "sha256": "5d80919f8b7a0b50173521574836a6cd663162441406d70879688015bed1086b",
+      "bytes": 5203
+    },
+    {
+      "path": "DATA_CONSTRUCTION.md",
+      "sha256": "9bd87c6489efe617b03045834f8ff88768cac4fd1e105a47930636e330895e30",
+      "bytes": 5942
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "282d4957b4eed9e2148eeefa4c1a5f0dca53354ed055b0298903dbc539f25762",
+      "bytes": 520
+    },
+    {
+      "path": "environment.yml",
+      "sha256": "e9cd2b192bfe243bdf36ce1544577c153cf2f08e6f7ad1f9b6b08e68017584f4",
+      "bytes": 220
+    },
+    {
+      "path": "ETHICS_AND_DATA_USE.md",
+      "sha256": "d0c259ec0c08da3f24f1d5cdb704c5e43863cd8c1d190e00e070ebc67e9e4066",
+      "bytes": 1297
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "ba9eb7b422f7e6edb2e8fe894934ebf387e087515439d15f4a281db7a7b21300",
+      "bytes": 1076
+    },
+    {
+      "path": "metadata/ARCHIVING.md",
+      "sha256": "1895239a1be9db9f001be67ea841cb1868efddd860ef73354492cfce157b0002",
+      "bytes": 870
+    },
+    {
+      "path": "metadata/mcmed_ehr_table_provenance.json",
+      "sha256": "2404c1648f4f110c062e8e6a2c934f8b449231b806e01bb071844a6c38b7a626",
+      "bytes": 2707
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "dcc370970ee144abbfb14b8375396082ac2fdcb4d6b4e5d4675f52f74fffea8a",
+      "bytes": 668
+    },
+    {
+      "path": "README.md",
+      "sha256": "5c242d3ed5bbf707533c77263d12716d7eb43747eae20c3ee963ab6cf31b5e7d",
+      "bytes": 11755
+    },
+    {
+      "path": "scripts/audit_release.py",
+      "sha256": "c2dd97c442cb34ab0b37646297c9298b4c486325d89df2ff52213a2bc2a85ed2",
+      "bytes": 16638
+    },
+    {
+      "path": "scripts/build_full17_tensors.py",
+      "sha256": "f8c46533cfe1467fbbf48f78402dfed8fc8cc3308c2113f6962716d603b643a6",
+      "bytes": 8996
+    },
+    {
+      "path": "scripts/build_release_manifest.py",
+      "sha256": "df6c19d8aedb1f9c9d49dc74280c54b4ff1e9a1e40e0182bc7183e821ed39678",
+      "bytes": 1650
+    },
+    {
+      "path": "scripts/evaluate_mcmed_frozen.py",
+      "sha256": "286f4be2bb084dfa41bf83a5c1a42958632814e9665011b5cfae873021d79c1a",
+      "bytes": 4564
+    },
+    {
+      "path": "scripts/import_ehr_reference.py",
+      "sha256": "24829c1e03e2c87ffec33c9833e87ef7e52fdc9034e2f34c889e03ff493f511f",
+      "bytes": 2083
+    },
+    {
+      "path": "scripts/merge_prediction_ledgers.py",
+      "sha256": "58e6895e128bc8579db7982db5b1a6ead8093395cc2c1a552db03932bccf15a2",
+      "bytes": 1587
+    },
+    {
+      "path": "scripts/rebuild_tables.py",
+      "sha256": "f4d6575aaeb91a5611fc8e436bb39865d5dffc738e442aac571724a37353e8f2",
+      "bytes": 4956
+    },
+    {
+      "path": "scripts/synthetic_end_to_end.py",
+      "sha256": "6248a7443b43c642886700aecb169b6f1f753b8106c373f3fd4c6479f679d07a",
+      "bytes": 6530
+    },
+    {
+      "path": "scripts/train_ehr_mimic.py",
+      "sha256": "de8121b41707a6aff4162b24b71c73b85326b62d1032fd1cc87c41c3bacd0675",
+      "bytes": 6899
+    },
+    {
+      "path": "scripts/train_mimic.py",
+      "sha256": "c26060bcc436eb48a7689f35c746971aba9d2f710264bc4656153c428115a83d",
+      "bytes": 7746
+    },
+    {
+      "path": "src/osfa_ppg/__init__.py",
+      "sha256": "fd88ee00ff83e5296e631e9409ca325ff15167096e5406df6540961c92e02166",
+      "bytes": 529
+    },
+    {
+      "path": "src/osfa_ppg/ehr_baselines.py",
+      "sha256": "0b1945a7b16d19bf22b42b1dccf6f0147d76cf6369f4291b00ce8251ee57cd53",
+      "bytes": 10580
+    },
+    {
+      "path": "src/osfa_ppg/features.py",
+      "sha256": "4abebb49cc9c0b1c653ed23b5029b53814aea7b279f77633883935c6787ad61e",
+      "bytes": 6542
+    },
+    {
+      "path": "src/osfa_ppg/io.py",
+      "sha256": "5750519a527b3689ac0922ce0a57634d3a08d006e7b29fc17fb03f646f06c682",
+      "bytes": 1960
+    },
+    {
+      "path": "src/osfa_ppg/ledgers.py",
+      "sha256": "35282425b34b691fa5d822fbe0db70b18c32b27d66140e1d6d2a90ce44da9431",
+      "bytes": 7885
+    },
+    {
+      "path": "src/osfa_ppg/metrics.py",
+      "sha256": "d949114c24fd43f9b576a501e42572c021852e74173d30d4db4889b1b3db7fc8",
+      "bytes": 4002
+    },
+    {
+      "path": "src/osfa_ppg/models.py",
+      "sha256": "9ef3b1dfbbba89ce5114bcb8cdd05dea4f52076da914e3a89dd66ed07435f380",
+      "bytes": 4270
+    },
+    {
+      "path": "src/osfa_ppg/protocol.py",
+      "sha256": "c8464ecc1192ba7526896814b8432e29cad16a71c08c132e144d2146200fa49e",
+      "bytes": 1828
+    },
+    {
+      "path": "src/osfa_ppg/statistics.py",
+      "sha256": "26733cb051a020ac0c98df79368f72dab91d1a2508e04c6ac4116dd749599351",
+      "bytes": 7091
+    },
+    {
+      "path": "src/osfa_ppg/tables.py",
+      "sha256": "91a67328961af3bec86a567399244b21a43164e6ae4e8abe80980d99a434313c",
+      "bytes": 6311
+    },
+    {
+      "path": "src/osfa_ppg/training.py",
+      "sha256": "aace5f1d87c22fe0434adc9e9d714c9e648ff680a2c5b583bca02c308700ccbb",
+      "bytes": 10163
+    },
+    {
+      "path": "tables/cohort_summary.csv",
+      "sha256": "845b0e502a2d0da3ccd7030547a82e2a6e960ec012cff4f9a61e859c59271f79",
+      "bytes": 610
+    },
+    {
+      "path": "tables/core_task_summary.csv",
+      "sha256": "26953dcfcd57a4f3293487458a8cfa50257ea14ef5f6c2e7782cf666e15d24a8",
+      "bytes": 830
+    },
+    {
+      "path": "tables/disease_taxonomy.csv",
+      "sha256": "0b7ac1c651cc6b256332fc822ade2b385f64d15bc9373fbdfbda5cc8e717aedf",
+      "bytes": 8758
+    },
+    {
+      "path": "tables/mcmed_external_chronic_status.csv",
+      "sha256": "4813f31f2ff627d61d2270f63d29ed4cb5fccb3cf7803d1fe19655b02e5e3337",
+      "bytes": 10339
+    },
+    {
+      "path": "tables/mcmed_external_prognosis.csv",
+      "sha256": "cefd6338a68433d344b3e063e63a852b5c36742a0fe0d8fe0f60b120c8aa728a",
+      "bytes": 6139
+    },
+    {
+      "path": "tables/mcmed_external_warning.csv",
+      "sha256": "6269052b411326ea3636d10c0631d8cf22545adde409469167799ac955d01b3c",
+      "bytes": 6114
+    },
+    {
+      "path": "tests/test_construction.py",
+      "sha256": "52ff3e6b07da1dee0c11890fd922acf0b9e60ac3385067e883bdda938ebe6e58",
+      "bytes": 6184
+    },
+    {
+      "path": "tests/test_ehr_baselines.py",
+      "sha256": "737cb907cbb9f2d13e1521b38dbcf1fb66bdb5251d842d7f898bcbd3980427a2",
+      "bytes": 4405
+    },
+    {
+      "path": "tests/test_features.py",
+      "sha256": "3484e372743bb39d006087d31695dafb57f6e086aa42e0d5d717112e8c12dad5",
+      "bytes": 2648
+    },
+    {
+      "path": "tests/test_ledgers.py",
+      "sha256": "1053c22c8e6a785839b95e1a347a3ba401c48492eb518990da20d25fe7bdfaa8",
+      "bytes": 3916
+    },
+    {
+      "path": "tests/test_model.py",
+      "sha256": "d12627b896f0850031afc4b82fa01eb8b133543b94b2a56c7da5d9fb5795e0cb",
+      "bytes": 508
+    },
+    {
+      "path": "tests/test_protocol.py",
+      "sha256": "83749c769574ac2416cd9130a3d644fc315dffa9a18456bdaf94dcf535fe386f",
+      "bytes": 1450
+    },
+    {
+      "path": "tests/test_selection.py",
+      "sha256": "50f46cd8d8099e3b6f5560a902572ef3cfe42c2df7d98fc667d96ec74a336bd1",
+      "bytes": 2744
+    },
+    {
+      "path": "tests/test_tables.py",
+      "sha256": "9d5686f8add225a3990cad19b995348e2dc5765c109dff48fb91461bedcb7052",
+      "bytes": 3581
+    }
+  ]
+}
