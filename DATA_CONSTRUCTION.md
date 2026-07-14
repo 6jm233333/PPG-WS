@@ -59,10 +59,16 @@ excluded. Outcome fields and outcome text are never model inputs.
 
 ## Chronic/status label
 
-Chronic/status tasks are one-vs-rest encounter-level classifications built from
-39 labels disjoint from the 24 acute labels. Diagnosis membership is frozen
-before fitting. The same encounter tensor may be paired with multiple status
-labels, but the patient split remains fixed.
+Chronic/status tasks are encounter-level disease-presence classifications over
+39 one-vs-rest labels disjoint from the 24 acute labels. Diagnosis membership is
+frozen before fitting, and the patient split remains fixed.
+
+For MC-MED, each eligible encounter contributes one retained index label. The
+encounter tensor is paired with all 39 targets: the retained index label is
+coded positive, whereas the other 38 non-index labels are coded as benchmark
+negatives. These non-index zeros indicate that the corresponding condition was
+not the retained index annotation; they do not establish clinically adjudicated
+absence of every possible comorbid condition.
 
 ## Manuscript disease-family axes
 
