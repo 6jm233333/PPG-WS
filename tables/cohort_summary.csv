@@ -1,8 +1,0 @@
-dataset,evaluation_role,regime,labels,patients,encounters,instances,positive,positive_percent,age_mean,age_sd,female_percent
-MIMIC-III,internal_heldout,warning,24,1296,1352,3044,2161,71.0,66.4,16.3,41.7
-MIMIC-III,internal_heldout,prognosis,24,1325,1383,3190,2308,72.4,66.5,16.3,41.8
-MIMIC-III,internal_heldout,chronic_status,39,1616,1692,5595,3853,68.9,66.9,16.2,43.4
-MC-MED,frozen_external_test,warning,24,1188,1260,1260,683,54.2,66.4,18.2,44.0
-MC-MED,frozen_external_test,prognosis,24,532,553,553,317,57.3,66.2,18.1,43.8
-MC-MED,frozen_external_test,chronic_status,39,1907,2132,83148,2132,2.6,65.1,18.0,54.6
-

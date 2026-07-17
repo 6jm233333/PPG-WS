@@ -1,8 +1,0 @@
-dataset,evaluation_role,regime,labels,N,positive,EHR_F1,EHR_F1_SD,PPG_F1,PPG_F1_SD,Delta_F1,EHR_AUPRC,EHR_AUPRC_SD,PPG_AUPRC,PPG_AUPRC_SD,Delta_AUPRC
-MIMIC-III,internal_heldout,warning,24,3044,2161,0.798,0.117,0.817,0.117,+0.019,0.721,0.131,0.836,0.099,+0.115
-MIMIC-III,internal_heldout,prognosis,24,3190,2308,0.811,0.106,0.833,0.115,+0.022,0.730,0.125,0.822,0.097,+0.091
-MIMIC-III,internal_heldout,chronic_status,39,5595,3853,0.466,0.342,0.607,0.253,+0.141,0.714,0.141,0.721,0.170,+0.007
-MC-MED,frozen_external_test,warning,24,1260,683,0.727,0.138,0.713,0.205,-0.014,0.639,0.190,0.715,0.170,+0.075
-MC-MED,frozen_external_test,prognosis,24,553,317,0.692,0.239,0.760,0.120,+0.068,0.635,0.169,0.707,0.147,+0.072
-MC-MED,frozen_external_test,chronic_status,39,83148,2132,0.089,0.074,0.155,0.149,+0.066,0.042,0.048,0.091,0.137,+0.049
-
