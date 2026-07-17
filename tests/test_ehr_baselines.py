@@ -14,6 +14,17 @@ from osfa_ppg.ehr_baselines import (
 CONFIG = Path(__file__).resolve().parents[1] / "configs" / "ehr_baselines.yaml"
 TAXONOMY = Path(__file__).resolve().parents[1] / "tables" / "disease_taxonomy.csv"
 
+CANONICAL_FAMILIES = [
+    "Cardiovascular",
+    "Respiratory",
+    "Infection/Sepsis",
+    "Renal",
+    "Metabolic/Electrolyte",
+    "Neurological",
+    "Gastrointestinal/Hepatobiliary",
+    "Hematologic",
+]
+
 
 class EHRBaselineTests(unittest.TestCase):
     def test_reference_registry_matches_the_released_citation_keys(self):
@@ -40,14 +51,43 @@ class EHRBaselineTests(unittest.TestCase):
         self.assertEqual(specs["digestive_hepatobiliary"].citation_keys, ("shung2020ugib",))
         self.assertEqual(specs["metabolic_electrolyte"].citation_keys, ("mantena2022hypoglycemia",))
 
-    def test_reporting_taxonomy_matches_eight_manuscript_families_per_label_space(self):
+    def test_reporting_taxonomy_matches_manuscript_order(self):
         config, _ = load_baseline_specs(CONFIG)
         taxonomy = pd.read_csv(TAXONOMY)
+
+        self.assertEqual(
+            config["reporting_taxonomy"]["acute"]["families"],
+            CANONICAL_FAMILIES,
+        )
+        self.assertEqual(
+            config["reporting_taxonomy"]["chronic_status"]["families"],
+            CANONICAL_FAMILIES,
+        )
+
         for label_space in ("acute", "chronic_status"):
-            expected = set(config["reporting_taxonomy"][label_space]["families"])
-            observed = set(taxonomy.loc[taxonomy["label_space"].eq(label_space), "family"])
-            self.assertEqual(len(expected), 8)
-            self.assertEqual(observed, expected)
+            rows = taxonomy.loc[taxonomy["label_space"].eq(label_space)]
+            observed_order = list(dict.fromkeys(rows["family"].astype(str)))
+            self.assertEqual(observed_order, CANONICAL_FAMILIES)
+            self.assertEqual(set(rows["family"]), set(CANONICAL_FAMILIES))
+
+    def test_brain_metastasis_is_neurological_with_dedicated_comparator(self):
+        config, specs = load_baseline_specs(CONFIG)
+        taxonomy = pd.read_csv(TAXONOMY)
+
+        row = taxonomy.loc[taxonomy["disease_id"].eq("metastasis_to_brain")]
+        self.assertEqual(len(row), 1)
+        self.assertEqual(row.iloc[0]["family"], "Neurological")
+        self.assertNotIn("Oncologic", set(taxonomy["family"].astype(str)))
+
+        self.assertEqual(
+            config["condition_baseline_overrides"]["metastasis_to_brain"],
+            "brain_metastasis",
+        )
+        self.assertIn("brain_metastasis", specs)
+        self.assertEqual(
+            specs["brain_metastasis"].citation_keys,
+            ("li2023brainMetastasis",),
+        )
 
     def test_subject_split_leakage_is_rejected(self):
         frame = pd.DataFrame(
