@@ -13,26 +13,22 @@ import yaml
 
 PROHIBITED_TEXT = ("mcmed_adapted", "external_threshold_search", "OSFA-PPG")
 PAIR_METRICS = ("F1", "AUPRC")
-MANUSCRIPT_ACUTE_FAMILIES = [
+CANONICAL_MANUSCRIPT_FAMILIES = [
     "Cardiovascular",
     "Respiratory",
-    "Infection/inflammation",
+    "Infection/Sepsis",
     "Renal",
-    "Metabolic/electrolyte",
+    "Metabolic/Electrolyte",
     "Neurological",
-    "Digestive/hepatobiliary",
+    "Gastrointestinal/Hepatobiliary",
     "Hematologic",
 ]
-MANUSCRIPT_CHRONIC_FAMILIES = [
-    "Cardiovascular",
-    "Respiratory",
-    "Infection/inflammation",
-    "Renal",
-    "Metabolic/electrolyte",
-    "Oncologic",
-    "Digestive/hepatobiliary",
-    "Hematologic",
-]
+MANUSCRIPT_ACUTE_FAMILIES = CANONICAL_MANUSCRIPT_FAMILIES.copy()
+MANUSCRIPT_CHRONIC_FAMILIES = CANONICAL_MANUSCRIPT_FAMILIES.copy()
+
+
+def _unique_in_order(values: pd.Series) -> list[str]:
+    return list(dict.fromkeys(values.astype(str).tolist()))
 
 
 def _audit_runtime_matching(root: Path, failures: list[str]) -> None:
@@ -242,6 +238,10 @@ def main() -> None:
         "families"
     ) != MANUSCRIPT_CHRONIC_FAMILIES:
         failures.append("Chronic/status disease-family order differs from the manuscript")
+    condition_overrides = ehr_config.get("condition_baseline_overrides", {})
+    if condition_overrides.get("metastasis_to_brain") != "brain_metastasis":
+        failures.append("Brain-metastasis comparator override is missing or incorrect")
+
     expected_ehr_keys = {
         "tiwari2020af",
         "bendavid2022resp",
@@ -261,11 +261,6 @@ def main() -> None:
     }
     if observed_ehr_keys != expected_ehr_keys or ehr_config["cited_reference_count"] != 10:
         failures.append("Structured-EHR reference registry is inconsistent")
-    family_aliases = {}
-    for key, definition in ehr_config["families"].items():
-        canonical = definition["display_name"]
-        for value in (key, canonical, *definition.get("aliases", [])):
-            family_aliases[str(value).casefold()] = canonical
 
     for path in root.rglob("*"):
         if not path.is_file() or ".git" in path.parts:
@@ -289,11 +284,23 @@ def main() -> None:
         failures.append(f"Unexpected label counts: acute={len(acute)}, chronic={len(chronic_labels)}")
     if acute & chronic_labels:
         failures.append(f"Acute/chronic label overlap: {sorted(acute & chronic_labels)}")
-    for label_space in ("acute", "chronic_status"):
-        expected_families = set(ehr_config["reporting_taxonomy"][label_space]["families"])
-        observed_families = set(taxonomy.loc[taxonomy.label_space.eq(label_space), "family"])
-        if len(expected_families) != 8 or observed_families != expected_families:
+    for label_space, expected in (
+        ("acute", MANUSCRIPT_ACUTE_FAMILIES),
+        ("chronic_status", MANUSCRIPT_CHRONIC_FAMILIES),
+    ):
+        rows = taxonomy.loc[taxonomy.label_space.eq(label_space)]
+        if set(rows["family"].astype(str)) != set(expected):
             failures.append(f"{label_space} family taxonomy differs from the submitted manuscript")
+        if _unique_in_order(rows["family"]) != expected:
+            failures.append(f"{label_space} family order differs from the submitted manuscript")
+
+    brain_metastasis = taxonomy.loc[taxonomy["disease_id"].eq("metastasis_to_brain")]
+    if len(brain_metastasis) != 1:
+        failures.append("Expected exactly one metastasis_to_brain taxonomy row")
+    elif brain_metastasis.iloc[0]["family"] != "Neurological":
+        failures.append("metastasis_to_brain must belong to Neurological")
+    if "Oncologic" in set(taxonomy["family"].astype(str)):
+        failures.append("Oncologic remains in the public reporting taxonomy")
 
     provenance_path = root / "metadata" / "mcmed_ehr_table_provenance.json"
     provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
@@ -306,16 +313,23 @@ def main() -> None:
 
     tables: dict[str, pd.DataFrame] = {}
     table_specs = (
-        ("mcmed_external_warning.csv", 24, "acute"),
-        ("mcmed_external_prognosis.csv", 24, "acute"),
-        ("mcmed_external_chronic_status.csv", 39, "chronic_status"),
+        ("mcmed_external_warning.csv", 24, "acute", MANUSCRIPT_ACUTE_FAMILIES),
+        ("mcmed_external_prognosis.csv", 24, "acute", MANUSCRIPT_ACUTE_FAMILIES),
+        ("mcmed_external_chronic_status.csv", 39, "chronic_status", MANUSCRIPT_CHRONIC_FAMILIES),
     )
-    required_pair_columns = {"PPG_F1", "EHR_F1", "Delta_F1", "PPG_AUPRC", "EHR_AUPRC", "Delta_AUPRC"}
-    for name, expected, label_space in table_specs:
+    required_pair_columns = {
+        "PPG_F1",
+        "EHR_F1",
+        "Delta_F1",
+        "PPG_AUPRC",
+        "EHR_AUPRC",
+        "Delta_AUPRC",
+    }
+    for name, expected_rows, label_space, expected_families in table_specs:
         table = pd.read_csv(root / "tables" / name)
         tables[name] = table
-        if len(table) != expected:
-            failures.append(f"{name}: expected {expected} rows, got {len(table)}")
+        if len(table) != expected_rows:
+            failures.append(f"{name}: expected {expected_rows} rows, got {len(table)}")
         if set(table["evaluation_role"]) != {"frozen_external_test"}:
             failures.append(f"{name}: non-frozen PPG evaluation role")
         missing = sorted(required_pair_columns - set(table.columns))
@@ -337,18 +351,21 @@ def main() -> None:
             expected_delta = table[f"PPG_{metric}"].round(3) - table[f"EHR_{metric}"].round(3)
             if not np.allclose(table[f"Delta_{metric}"], expected_delta, atol=5e-12, rtol=0):
                 failures.append(f"{name}: displayed Delta_{metric} is not PPG minus EHR")
-        expected_families = set(ehr_config["reporting_taxonomy"][label_space]["families"])
-        observed_families = {
-            family_aliases.get(str(value).casefold(), str(value))
-            for value in table["family"]
-        }
-        if observed_families != expected_families:
+        if set(table["family"].astype(str)) != set(expected_families):
             failures.append(f"{name}: family names differ from the submitted manuscript")
+        if _unique_in_order(table["family"]) != expected_families:
+            failures.append(f"{name}: family rows do not follow the manuscript order")
+        if "Oncologic" in set(table["family"].astype(str)):
+            failures.append(f"{name}: Oncologic remains in a public result table")
+        if label_space == "chronic_status":
+            brain_rows = table.loc[table["disease_id"].eq("metastasis_to_brain")]
+            if len(brain_rows) != 1 or brain_rows.iloc[0]["family"] != "Neurological":
+                failures.append(f"{name}: metastasis_to_brain is not Neurological")
 
     core = pd.read_csv(root / "tables" / "core_task_summary.csv")
     if len(core) != 6 or core[list(required_pair_columns)].isna().any().any():
         failures.append("core_task_summary.csv is not a complete six-row paired summary")
-    for name, _, _ in table_specs:
+    for name, _, _, _ in table_specs:
         table = tables[name]
         regime = str(table["regime"].iloc[0])
         expected = core.loc[core.dataset.eq("MC-MED") & core.regime.eq(regime)].iloc[0]
