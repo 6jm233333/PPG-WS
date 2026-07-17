@@ -14,22 +14,23 @@ reporting_taxonomy:
     families:
       - Cardiovascular
       - Respiratory
-      - Infection/inflammation
+      - Infection/Sepsis
       - Renal
-      - Metabolic/electrolyte
+      - Metabolic/Electrolyte
       - Neurological
-      - Digestive/hepatobiliary
+      - Gastrointestinal/Hepatobiliary
       - Hematologic
+
   chronic_status:
     regimes: [chronic_status]
     families:
       - Cardiovascular
       - Respiratory
-      - Infection/inflammation
+      - Infection/Sepsis
       - Renal
-      - Metabolic/electrolyte
-      - Oncologic
-      - Digestive/hepatobiliary
+      - Metabolic/Electrolyte
+      - Neurological
+      - Gastrointestinal/Hepatobiliary
       - Hematologic
 
 shared:
