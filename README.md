@@ -138,19 +138,24 @@ which authorized samples and targets correspond to its rows.
 
 ## Dataset-specific structured-EHR references
 
-The acute and chronic/status label spaces are disjoint. Each clinical regime
-spans exactly eight disease families, using the main-manuscript reporting names
-and order:
+The acute and chronic/status label spaces are disjoint, but both clinical
+regimes use the same eight-family reporting taxonomy and order:
 
-- acute warning/prognosis: Cardiovascular, Respiratory,
-  Infection/inflammation, Renal, Metabolic/electrolyte, Neurological,
-  Digestive/hepatobiliary, and Hematologic;
-- chronic/status: Cardiovascular, Respiratory, Infection/inflammation, Renal,
-  Metabolic/electrolyte, Oncologic, Digestive/hepatobiliary, and Hematologic.
+1. Cardiovascular
+2. Respiratory
+3. Infection/Sepsis
+4. Renal
+5. Metabolic/Electrolyte
+6. Neurological
+7. Gastrointestinal/Hepatobiliary
+8. Hematologic
 
-Thus acute uses Neurological where chronic/status uses Oncologic. Family-macro
-results are computed within each label space and the two memberships are never
-pooled.
+The chronic/status brain-metastasis label is assigned to the Neurological
+family according to the affected organ system. No separate Oncologic reporting
+family is used. Family-macro results are computed separately within the acute
+and chronic/status label spaces; label identities are never pooled across
+clinical regimes.
+
 
 For MC-MED chronic/status evaluation, each of the 2,132 eligible encounters has
 one retained index label and is expanded over all 39 targets. The index label is
