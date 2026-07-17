@@ -42,7 +42,21 @@ def main() -> None:
 
     FrozenExternalProtocol().assert_fit_dataset("MIMIC-III")
     config, specs = load_baseline_specs(args.config)
-    spec = resolve_family(args.family, specs)
+
+    # Reporting family is used in the taxonomy, matched rows, public tables,
+    # and generated manifests. A condition-specific override may select a
+    # dedicated EHR comparator recipe without creating a ninth report family.
+    reporting_spec = resolve_family(args.family, specs)
+    override_key = config.get("condition_baseline_overrides", {}).get(args.label)
+    if override_key is not None:
+        if override_key not in specs:
+            raise KeyError(
+                f"Unknown comparator override {override_key!r} for {args.label!r}"
+            )
+        spec = specs[override_key]
+    else:
+        spec = reporting_spec
+
     frame = pd.read_csv(args.data, low_memory=False)
     frame = canonicalize_columns(frame, config["shared"]["column_aliases"])
     if "condition" not in frame and "label" in frame:
@@ -54,9 +68,11 @@ def main() -> None:
             candidate["condition"] = candidate["label"]
     assert_same_rows(frame, matched_rows, split_required=True)
 
-    frame_families = frame["family"].map(lambda value: resolve_family(str(value), specs).key)
-    if set(frame_families) != {spec.key}:
-        raise ValueError("Each run must contain the requested disease family only")
+    frame_families = frame["family"].map(
+        lambda value: resolve_family(str(value), specs).key
+    )
+    if set(frame_families) != {reporting_spec.key}:
+        raise ValueError("Each run must contain the requested reporting family only")
     if set(frame["condition"].astype(str)) != {args.label} or set(frame["regime"].astype(str)) != {args.regime}:
         raise ValueError("CLI label/regime do not match the feature ledger")
 
@@ -105,7 +121,12 @@ def main() -> None:
             "categorical": categorical,
             "missingness": config["missingness"],
             "column_aliases": config["shared"]["column_aliases"],
-            "family_aliases": [spec.key, spec.display_name, *spec.aliases],
+            "family_aliases": [
+                reporting_spec.key,
+                reporting_spec.display_name,
+                *reporting_spec.aliases,
+            ],
+            "baseline_recipe_key": spec.key,
         },
     )
     save_json(
@@ -118,8 +139,9 @@ def main() -> None:
             "selection_dataset": "MIMIC-III",
             "evaluation_dataset": "MIMIC-III",
             "reference_type": "dataset_specific",
-            "family": spec.display_name,
-            "family_key": spec.key,
+            "family": reporting_spec.display_name,
+            "family_key": reporting_spec.key,
+            "baseline_recipe_key": spec.key,
             "label": args.label,
             "regime": args.regime,
             "reference_name": spec.reference_name,
@@ -140,7 +162,7 @@ def main() -> None:
             "sample_id": test["sample_id"].astype(str),
             "dataset": "MIMIC-III",
             "split": "test",
-            "family": spec.display_name,
+            "family": reporting_spec.display_name,
             "condition": args.label,
             "regime": args.regime,
             "evidence_cutoff": test["evidence_cutoff"].astype(str),
