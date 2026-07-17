@@ -33,6 +33,10 @@ reporting_taxonomy:
       - Gastrointestinal/Hepatobiliary
       - Hematologic
 
+  condition_baseline_overrides:
+    metastasis_to_brain: brain_metastasis
+    
+
 shared:
   required_columns: [sample_id, subject_id, split, y, family, condition, regime, evidence_cutoff, feature_window_end, index_time]
   forbidden_predictors:
@@ -97,8 +101,14 @@ families:
     additional_numeric: [troponin, bnp, pulse_pressure]
     additional_categorical: [rhythm_category]
 
+    
   digestive_hepatobiliary:
-    display_name: Digestive/hepatobiliary
+    display_name: Gastrointestinal/Hepatobiliary
+    aliases:
+      - Gastrointestinal/Hepatobiliary
+      - Digestive/hepatobiliary
+      - GI/hepatobiliary
+      - digestive_hepatobiliary
     aliases: [Digestive/hepatobiliary, GI/hepatobiliary, digestive_hepatobiliary]
     reference_name: upper-GI-bleeding EHR ML
     citation_keys: [shung2020ugib]
@@ -121,8 +131,14 @@ families:
     additional_numeric: [inr, prothrombin_time, aptt, fibrinogen, d_dimer]
     additional_categorical: []
 
+
   infection_inflammation:
-    display_name: Infection/inflammation
+    display_name: Infection/Sepsis
+    aliases:
+      - Infection/Sepsis
+      - Infection/inflammation
+      - Infection/sepsis
+      - infection_inflammation
     aliases: [Infection/inflammation, Infection/sepsis, infection_inflammation]
     reference_name: TREWS sepsis EHR
     citation_keys: [adams2022trews]
@@ -134,7 +150,11 @@ families:
     additional_categorical: [infection_source]
 
   metabolic_electrolyte:
-    display_name: Metabolic/electrolyte
+    display_name: Metabolic/Electrolyte
+    aliases:
+      - Metabolic/Electrolyte
+      - Metabolic/electrolyte
+      - metabolic_electrolyte
     aliases: [Metabolic/electrolyte, metabolic_electrolyte]
     reference_name: hypoglycemia EHR ML
     citation_keys: [mantena2022hypoglycemia]
@@ -145,9 +165,10 @@ families:
     additional_numeric: [chloride, magnesium, calcium, anion_gap, ph]
     additional_categorical: []
 
-  oncologic:
-    display_name: Oncologic
-    aliases: [Oncologic, oncologic]
+  brain_metastasis:
+    display_name: Brain-metastasis comparator
+    aliases:
+      - brain_metastasis
     reference_name: brain-metastasis EHR ML
     citation_keys: [li2023brainMetastasis]
     dois: [10.1200/CCI.22.00141]
