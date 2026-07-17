@@ -100,7 +100,8 @@ python scripts/build_full17_tensors.py \
 ~~~
 
 See DATA_CONSTRUCTION.md for the warning, prognosis, chronic/status,
-inclusion/exclusion, and split definitions.
+inclusion/exclusion, and split definitions. See PROMPT_AND_LABEL_SUPPLEMENT.md
+for the concise extraction-prompt and structured-label provenance record.
 
 ## Train and frozen-evaluate PPG
 
@@ -138,30 +139,19 @@ which authorized samples and targets correspond to its rows.
 
 ## Dataset-specific structured-EHR references
 
-The acute and chronic/status label spaces are disjoint, but both clinical
-regimes use the same eight-family reporting taxonomy and order:
+The acute and chronic/status label spaces are disjoint. Each clinical regime
+spans exactly eight disease families, using the main-manuscript reporting names
+and order:
 
-1. Cardiovascular
-2. Respiratory
-3. Infection/Sepsis
-4. Renal
-5. Metabolic/Electrolyte
-6. Neurological
-7. Gastrointestinal/Hepatobiliary
-8. Hematologic
+- acute warning/prognosis: Cardiovascular, Respiratory,
+  Infection/inflammation, Renal, Metabolic/electrolyte, Neurological,
+  Digestive/hepatobiliary, and Hematologic;
+- chronic/status: Cardiovascular, Respiratory, Infection/inflammation, Renal,
+  Metabolic/electrolyte, Oncologic, Digestive/hepatobiliary, and Hematologic.
 
-The chronic/status brain-metastasis label is assigned to the Neurological
-family according to the affected organ system. No separate Oncologic reporting
-family is used. Family-macro results are computed separately within the acute
-and chronic/status label spaces; label identities are never pooled across
-clinical regimes.
-
-
-For MC-MED chronic/status evaluation, each of the 2,132 eligible encounters has
-one retained index label and is expanded over all 39 targets. The index label is
-coded positive and the remaining 38 non-index labels are benchmark negatives.
-A non-index zero means that the condition was not the retained index annotation;
-it should not be interpreted as clinically verified absence of that condition.
+Thus acute uses Neurological where chronic/status uses Oncologic. Family-macro
+results are computed within each label space and the two memberships are never
+pooled.
 
 Ten cited source studies anchor the family-matched candidate model classes and
 domain variables. Numeric and categorical preprocessing, model selection, and
@@ -248,6 +238,7 @@ columns do not represent a MIMIC-to-MC-MED EHR transfer.
 | `tables/cohort_summary.csv` | Study Design, Table `tab:cohort` | Cohort counts and demographics for each dataset-regime row |
 | `tables/core_task_summary.csv` | Submitted PDF Table A1 | Paired MIMIC-III and MC-MED PPG/EHR summaries used by the reference-table audit |
 | `tables/disease_taxonomy.csv` | Clinical Regimes and Label Spaces; per-label appendices | Frozen 24-label acute and 39-label disjoint chronic/status taxonomy |
+| `PROMPT_AND_LABEL_SUPPLEMENT.md` | Target construction and reproducibility supplement | Concise DeepSeek extraction templates for acute labels and the non-LLM chronic/status label contract |
 | `src/osfa_ppg/features.py` | PPG Morphology Representation, Table `tab:full17-dictionary` | Full17 channel order, feature construction, interpolation, and preprocessing |
 | `src/osfa_ppg/models.py` | Prediction Model | ResNet1D architecture and internal `[N, 500, 17]` to `[N, 17, 500]` transpose |
 | `scripts/train_mimic.py` | Prediction Model; Model Selection and Evaluation | Separately trains one condition-specific MIMIC-III PPG classifier and records its frozen artifacts |
