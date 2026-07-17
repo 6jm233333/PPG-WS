@@ -72,13 +72,21 @@ absence of every possible comorbid condition.
 
 ## Manuscript disease-family axes
 
-The canonical acute warning/prognosis axes are Cardiovascular, Respiratory,
-Infection/inflammation, Renal, Metabolic/electrolyte, Neurological,
-Digestive/hepatobiliary, and Hematologic. The chronic/status axes are
-Cardiovascular, Respiratory, Infection/inflammation, Renal,
-Metabolic/electrolyte, Oncologic, Digestive/hepatobiliary, and Hematologic.
-These are the main-manuscript reporting names and order; the two label spaces
-are summarized separately.
+Acute warning, acute prognosis, and chronic/status classification use the
+same canonical reporting order:
+
+1. Cardiovascular
+2. Respiratory
+3. Infection/Sepsis
+4. Renal
+5. Metabolic/Electrolyte
+6. Neurological
+7. Gastrointestinal/Hepatobiliary
+8. Hematologic
+
+The acute and chronic/status label spaces remain disjoint. The chronic/status
+brain-metastasis label is assigned to Neurological according to the affected
+organ system; no separate Oncologic reporting family is retained.
 
 ## Inclusion and exclusion
 
