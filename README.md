@@ -1,5 +1,7 @@
 # PPG-WS
 
+**Zenodo archive (v2026.7.14):** [10.5281/zenodo.25421960](https://doi.org/10.5281/zenodo.25421960)
+
 Modeling-stage reproducibility package for a fixed 17-channel
 photoplethysmography morphology representation. The distributed workflow
 starts from authorized task manifests and temporally ordered beat-fiducial
